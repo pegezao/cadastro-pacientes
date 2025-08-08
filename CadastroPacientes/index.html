@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<!-- 
+ * SISTEMA DE CADASTRO DE PACIENTES
+ * 
+ * Página principal do sistema com formulário multi-etapas.
+ * Funcionalidades:
+ * - 6 etapas de cadastro
+ * - Validação em tempo real
+ * - Integração com APIs
+ * - Preparado para IA
+ -->
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Cadastro de Pacientes</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-heartbeat"></i>
+                    <h1>Sistema de Saúde</h1>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link active">
+                        <i class="fas fa-user"></i>
+                        <span>Pacientes</span>
+                    </a>
+                    <a href="prontuarios.html" class="nav-link">
+                        <i class="fas fa-file-medical"></i>
+                        <span>Prontuários</span>
+                    </a>
+                    <a href="configuracoes.html" class="nav-link">
+                        <i class="fas fa-cog"></i>
+                        <span>Configurações</span>
+                    </a>
+                </nav>
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <span class="user-name">Dr. Silva</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="page-title">
+                    <i class="fas fa-user-plus"></i>
+                    <h2>Cadastro de Paciente</h2>
+                </div>
+                <p class="page-description">
+                    Preencha todas as informações necessárias para cadastrar um novo paciente no sistema.
+                </p>
+            </div>
+
+            <!-- Progress Steps -->
+            <div class="progress-steps">
+                <div class="step active" data-step="1">
+                    <div class="step-number">1</div>
+                    <span class="step-label">Informações Pessoais</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" data-step="2">
+                    <div class="step-number">2</div>
+                    <span class="step-label">Contato</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" data-step="3">
+                    <div class="step-number">3</div>
+                    <span class="step-label">Endereço</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" data-step="4">
+                    <div class="step-number">4</div>
+                    <span class="step-label">Informações Médicas</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" data-step="5">
+                    <div class="step-number">5</div>
+                    <span class="step-label">Convênio</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" data-step="6">
+                    <div class="step-number">6</div>
+                    <span class="step-label">Informações Adicionais</span>
+                </div>
+            </div>
+
+            <!-- Status Messages -->
+            <div id="status-message" class="status-message hidden"></div>
+
+            <!-- Form Container -->
+            <form id="patient-form" class="form-container">
+                <!-- Step 1: Informações Pessoais -->
+                <div class="form-step active" data-step="1">
+                    <div class="form-section">
+                        <div class="section-header">
+                            <i class="fas fa-user"></i>
+                            <h3>Informações Pessoais</h3>
+                        </div>
+                        
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label for="fullName">Nome Completo *</label>
+                                <input type="text" id="fullName" name="fullName" required>
+                                <span class="error-message"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="cpf">CPF *</label>
+                                <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" required>
+                                <span class="error-message"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="rg">RG</label>
+                                <input type="text" id="rg" name="rg">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="birthDate">Data de Nascimento *</label>
+                                <input type="date" id="birthDate" name="birthDate" required>
+                                <span class="error-message"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="gender">Gênero *</label>
+                                <select id="gender" name="gender" required>
+                                    <option value="">Selecione o gênero</option>
+                                    <option value="masculino">Masculino</option>
+                                    <option value="feminino">Feminino</option>
+                                    <option value="outro">Outro</option>
+                                </select>
+                                <span class="error-message"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="maritalStatus">Estado Civil</label>
+                                <select id="maritalStatus" name="maritalStatus">
+                                    <option value="">Selecione o estado civil</option>
+                                    <option value="solteiro">Solteiro(a)</option>
+                                    <option value="casado">Casado(a)</option>
+                                    <option value="divorciado">Divorciado(a)</option>
+                                    <option value="viuvo">Viúvo(a)</option>
+                                    <option value="uniao_estavel">União Estável</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="nationality">Nacionalidade</label>
+                                <input type="text" id="nationality" name="nationality" placeholder="Ex: Brasileira">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="naturalness">Naturalidade</label>
+                                <input type="text" id="naturalness" name="naturalness" placeholder="Cidade, Estado">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Contato -->
+                <div class="form-step" data-step="2">
+                    <div class="form-section">
+                        <div class="section-header">
+                            <i class="fas fa-phone"></i>
+                            <h3>Informações de Contato</h3>
+                        </div>
+                        
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label for="email">E-mail *</label>
+                                <input type="email" id="email" name="email" required>
+                                <span class="error-message"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">Telefone</label>
+                                <input type="tel" id="phone" name="phone" placeholder="(00) 0000-0000">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="cellphone">Celular *</label>
+                                <input type="tel" id="cellphone" name="cellphone" placeholder="(00) 00000-0000" required>
+                                <span class="error-message"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="emergency-contact">
+                            <div class="section-header">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <h4>Contato de Emergência</h4>
+                            </div>
+                            
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="emergencyName">Nome do Contato *</label>
+                                    <input type="text" id="emergencyName" name="emergencyName" required>
+                                    <span class="error-message"></span>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="emergencyRelationship">Relacionamento *</label>
+                                    <select id="emergencyRelationship" name="emergencyRelationship" required>
+                                        <option value="">Selecione o relacionamento</option>
+                                        <option value="conjuge">Cônjuge</option>
+                                        <option value="filho">Filho(a)</option>
+                                        <option value="pai">Pai</option>
+                                        <option value="mae">Mãe</option>
+                                        <option value="irmao">Irmão(ã)</option>
+                                        <option value="amigo">Amigo(a)</option>
+                                        <option value="outro">Outro</option>
+                                    </select>
+                                    <span class="error-message"></span>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="emergencyPhone">Telefone do Contato *</label>
+                                    <input type="tel" id="emergencyPhone" name="emergencyPhone" placeholder="(00) 00000-0000" required>
+                                    <span class="error-message"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Endereço -->
+                <div class="form-step" data-step="3">
+                    <div class="form-section">
+                        <div class="section-header">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <h3>Endereço</h3>
+                        </div>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="cep">CEP *</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-search"></i>
+                                    <input type="text" id="cep" name="cep" placeholder="00000-000" required>
+                                </div>
+                                <span class="error-message"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="street">Rua *</label>
+                                <input type="text" id="street" name="street" required>
+                                <span class="error-message"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="number">Número *</label>
+                                <input type="text" id="number" name="number" required>
+                                <span class="error-message"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="complement">Complemento</label>
+                                <input type="text" id="complement" name="complement" placeholder="Apartamento, bloco, etc.">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="neighborhood">Bairro *</label>
+                                <input type="text" id="neighborhood" name="neighborhood" required>
+                                <span class="error-message"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="city">Cidade *</label>
+                                <input type="text" id="city" name="city" required>
+                                <span class="error-message"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="state">Estado *</label>
+                                <select id="state" name="state" required>
+                                    <option value="">Selecione o estado</option>
+                                    <option value="AC">Acre</option>
+                                    <option value="AL">Alagoas</option>
+                                    <option value="AP">Amapá</option>
+                                    <option value="AM">Amazonas</option>
+                                    <option value="BA">Bahia</option>
+                                    <option value="CE">Ceará</option>
+                                    <option value="DF">Distrito Federal</option>
+                                    <option value="ES">Espírito Santo</option>
+                                    <option value="GO">Goiás</option>
+                                    <option value="MA">Maranhão</option>
+                                    <option value="MT">Mato Grosso</option>
+                                    <option value="MS">Mato Grosso do Sul</option>
+                                    <option value="MG">Minas Gerais</option>
+                                    <option value="PA">Pará</option>
+                                    <option value="PB">Paraíba</option>
+                                    <option value="PR">Paraná</option>
+                                    <option value="PE">Pernambuco</option>
+                                    <option value="PI">Piauí</option>
+                                    <option value="RJ">Rio de Janeiro</option>
+                                    <option value="RN">Rio Grande do Norte</option>
+                                    <option value="RS">Rio Grande do Sul</option>
+                                    <option value="RO">Rondônia</option>
+                                    <option value="RR">Roraima</option>
+                                    <option value="SC">Santa Catarina</option>
+                                    <option value="SP">São Paulo</option>
+                                    <option value="SE">Sergipe</option>
+                                    <option value="TO">Tocantins</option>
+                                </select>
+                                <span class="error-message"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Informações Médicas -->
+                <div class="form-step" data-step="4">
+                    <div class="form-section">
+                        <div class="section-header">
+                            <i class="fas fa-heartbeat"></i>
+                            <h3>Informações Médicas</h3>
+                        </div>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="bloodType">Tipo Sanguíneo</label>
+                                <select id="bloodType" name="bloodType">
+                                    <option value="">Selecione o tipo sanguíneo</option>
+                                    <option value="A+">A+</option>
+                                    <option value="A-">A-</option>
+                                    <option value="B+">B+</option>
+                                    <option value="B-">B-</option>
+                                    <option value="AB+">AB+</option>
+                                    <option value="AB-">AB-</option>
+                                    <option value="O+">O+</option>
+                                    <option value="O-">O-</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="height">Altura (cm)</label>
+                                <input type="number" id="height" name="height" placeholder="Ex: 170" min="50" max="250">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="weight">Peso (kg)</label>
+                                <input type="number" id="weight" name="weight" placeholder="Ex: 70" min="20" max="300" step="0.1">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>IMC</label>
+                                <div class="bmi-display" id="bmi-display">
+                                    <span class="bmi-placeholder">Preencha altura e peso</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Alergias -->
+                        <div class="dynamic-list-section">
+                            <h4>Alergias</h4>
+                            <div class="add-item-container">
+                                <input type="text" id="allergyInput" placeholder="Digite uma alergia">
+                                <button type="button" id="addAllergyBtn" class="btn-add">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                            <div class="items-list" id="allergiesList"></div>
+                        </div>
+                        
+                        <!-- Doenças Crônicas -->
+                        <div class="dynamic-list-section">
+                            <h4>Doenças Crônicas</h4>
+                            <div class="add-item-container">
+                                <input type="text" id="diseaseInput" placeholder="Digite uma doença crônica">
+                                <button type="button" id="addDiseaseBtn" class="btn-add">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                            <div class="items-list" id="diseasesList"></div>
+                        </div>
+                        
+                        <!-- Medicamentos -->
+                        <div class="dynamic-list-section">
+                            <h4>Medicamentos em Uso</h4>
+                            <div class="add-item-container">
+                                <input type="text" id="medicationInput" placeholder="Digite um medicamento">
+                                <button type="button" id="addMedicationBtn" class="btn-add">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                            <div class="items-list" id="medicationsList"></div>
+                        </div>
+                        
+                        <!-- Aviso sobre IA -->
+                        <div class="ai-notice">
+                            <i class="fas fa-robot"></i>
+                            <div>
+                                <h4>Preparado para IA</h4>
+                                <p>Estas informações médicas serão utilizadas para análise inteligente e sugestões de tratamento personalizadas.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 5: Convênio -->
+                <div class="form-step" data-step="5">
+                    <div class="form-section">
+                        <div class="section-header">
+                            <i class="fas fa-credit-card"></i>
+                            <h3>Informações de Convênio</h3>
+                        </div>
+                        
+                        <div class="insurance-section">
+                            <div class="form-group">
+                                <label>Possui Convênio Médico?</label>
+                                <div class="radio-group">
+                                    <label class="radio-label">
+                                        <input type="radio" name="hasInsurance" value="true">
+                                        <span>Sim</span>
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="hasInsurance" value="false">
+                                        <span>Não</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div id="insurance-fields" class="insurance-fields hidden">
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label for="insuranceCompany">Operadora *</label>
+                                        <div class="input-with-icon">
+                                            <i class="fas fa-building"></i>
+                                            <input type="text" id="insuranceCompany" name="insuranceCompany" placeholder="Nome da operadora">
+                                        </div>
+                                        <span class="error-message"></span>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="insurancePlan">Plano *</label>
+                                        <input type="text" id="insurancePlan" name="insurancePlan" placeholder="Nome do plano">
+                                        <span class="error-message"></span>
+                                    </div>
+                                    
+                                    <div class="form-group full-width">
+                                        <label for="insuranceNumber">Número do Convênio *</label>
+                                        <input type="text" id="insuranceNumber" name="insuranceNumber" placeholder="Número do convênio">
+                                        <span class="error-message"></span>
+                                    </div>
+                                </div>
+                                
+                                <div class="insurance-companies">
+                                    <h4>Operadoras Populares</h4>
+                                    <div class="companies-grid" id="companiesGrid"></div>
+                                </div>
+                            </div>
+                            
+                            <div id="no-insurance-message" class="no-insurance-message hidden">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <div>
+                                    <h4>Sem Convênio</h4>
+                                    <p>O paciente será atendido como particular. As informações de convênio não são obrigatórias.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 6: Informações Adicionais -->
+                <div class="form-step" data-step="6">
+                    <div class="form-section">
+                        <div class="section-header">
+                            <i class="fas fa-file-alt"></i>
+                            <h3>Informações Adicionais</h3>
+                        </div>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="occupation">Profissão</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-briefcase"></i>
+                                    <input type="text" id="occupation" name="occupation" placeholder="Sua profissão">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="employer">Empregador</label>
+                                <input type="text" id="employer" name="employer" placeholder="Nome da empresa">
+                            </div>
+                            
+                            <div class="form-group full-width">
+                                <label for="education">Escolaridade</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    <select id="education" name="education">
+                                        <option value="">Selecione a escolaridade</option>
+                                        <option value="fundamental_incompleto">Fundamental Incompleto</option>
+                                        <option value="fundamental_completo">Fundamental Completo</option>
+                                        <option value="medio_incompleto">Médio Incompleto</option>
+                                        <option value="medio_completo">Médio Completo</option>
+                                        <option value="superior_incompleto">Superior Incompleto</option>
+                                        <option value="superior_completo">Superior Completo</option>
+                                        <option value="pos_graduacao">Pós-Graduação</option>
+                                        <option value="mestrado">Mestrado</option>
+                                        <option value="doutorado">Doutorado</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="notes">Observações</label>
+                            <textarea id="notes" name="notes" rows="4" placeholder="Digite observações adicionais sobre o paciente..."></textarea>
+                            <p class="field-help">Informações relevantes que não se encaixam nos outros campos.</p>
+                        </div>
+                        
+                        <!-- Informações para IA -->
+                        <div class="ai-info">
+                            <i class="fas fa-brain"></i>
+                            <div>
+                                <h4>Preparado para Inteligência Artificial</h4>
+                                <p>Este formulário foi estruturado para facilitar a integração com sistemas de IA. Os dados coletados podem ser utilizados para:</p>
+                                <ul>
+                                    <li>Análise preditiva de riscos à saúde</li>
+                                    <li>Sugestões personalizadas de tratamento</li>
+                                    <li>Identificação de padrões médicos</li>
+                                    <li>Otimização de protocolos de atendimento</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <!-- Termos de Consentimento -->
+                        <div class="consent-section">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="consent" required>
+                                <span class="checkmark"></span>
+                                <div class="consent-text">
+                                    <strong>Consentimento para Uso de Dados</strong>
+                                    <p>Autorizo o uso das informações fornecidas para fins médicos e, quando aplicável, para análise por sistemas de inteligência artificial, sempre respeitando a privacidade e confidencialidade dos dados conforme a LGPD.</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="form-navigation">
+                    <button type="button" id="prevBtn" class="btn btn-secondary" disabled>
+                        <i class="fas fa-arrow-left"></i>
+                        Anterior
+                    </button>
+                    
+                    <div class="navigation-right">
+                        <button type="button" id="nextBtn" class="btn btn-primary">
+                            Próximo
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                        
+                        <button type="submit" id="submitBtn" class="btn btn-primary hidden">
+                            <i class="fas fa-save"></i>
+                            Cadastrar Paciente
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay hidden">
+        <div class="loading-spinner"></div>
+        <p>Cadastrando paciente...</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

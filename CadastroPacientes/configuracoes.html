@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurações - Sistema de Saúde</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-heartbeat"></i>
+                    <h1>Sistema de Saúde</h1>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-user"></i>
+                        <span>Pacientes</span>
+                    </a>
+                    <a href="prontuarios.html" class="nav-link">
+                        <i class="fas fa-file-medical"></i>
+                        <span>Prontuários</span>
+                    </a>
+                    <a href="configuracoes.html" class="nav-link active">
+                        <i class="fas fa-cog"></i>
+                        <span>Configurações</span>
+                    </a>
+                </nav>
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <span class="user-name">Dr. Silva</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="page-title">
+                    <i class="fas fa-cog"></i>
+                    <h2>Configurações do Sistema</h2>
+                </div>
+                <p class="page-description">
+                    Configure as preferências e configurações do sistema.
+                </p>
+            </div>
+
+            <!-- Settings Sections -->
+            <div class="settings-container">
+                <!-- Profile Settings -->
+                <div class="settings-section">
+                    <div class="section-header">
+                        <i class="fas fa-user-md"></i>
+                        <h3>Perfil do Usuário</h3>
+                    </div>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="userName">Nome Completo</label>
+                            <input type="text" id="userName" value="Dr. João Silva" class="input-field">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="userEmail">E-mail</label>
+                            <input type="email" id="userEmail" value="dr.silva@clinica.com" class="input-field">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="userSpecialty">Especialidade</label>
+                            <select id="userSpecialty" class="input-field">
+                                <option value="clinico">Clínico Geral</option>
+                                <option value="cardiologia">Cardiologia</option>
+                                <option value="pediatria">Pediatria</option>
+                                <option value="ginecologia">Ginecologia</option>
+                                <option value="ortopedia">Ortopedia</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="userCRM">CRM</label>
+                            <input type="text" id="userCRM" value="12345-SP" class="input-field">
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-save"></i>
+                            Salvar Alterações
+                        </button>
+                    </div>
+                </div>
+
+                <!-- System Settings -->
+                <div class="settings-section">
+                    <div class="section-header">
+                        <i class="fas fa-cogs"></i>
+                        <h3>Configurações do Sistema</h3>
+                    </div>
+                    
+                    <div class="settings-grid">
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Notificações por E-mail</h4>
+                                <p>Receber notificações sobre novos pacientes e consultas</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Backup Automático</h4>
+                                <p>Fazer backup automático dos dados diariamente</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Modo Escuro</h4>
+                                <p>Ativar tema escuro para o sistema</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Integração com IA</h4>
+                                <p>Permitir análise de dados por inteligência artificial</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Settings -->
+                <div class="settings-section">
+                    <div class="section-header">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Segurança e Privacidade</h3>
+                    </div>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="currentPassword">Senha Atual</label>
+                            <input type="password" id="currentPassword" class="input-field" placeholder="Digite sua senha atual">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="newPassword">Nova Senha</label>
+                            <input type="password" id="newPassword" class="input-field" placeholder="Digite a nova senha">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirmar Nova Senha</label>
+                            <input type="password" id="confirmPassword" class="input-field" placeholder="Confirme a nova senha">
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-key"></i>
+                            Alterar Senha
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Data Management -->
+                <div class="settings-section">
+                    <div class="section-header">
+                        <i class="fas fa-database"></i>
+                        <h3>Gerenciamento de Dados</h3>
+                    </div>
+                    
+                    <div class="data-actions">
+                        <div class="action-card">
+                            <div class="action-icon">
+                                <i class="fas fa-download"></i>
+                            </div>
+                            <div class="action-info">
+                                <h4>Exportar Dados</h4>
+                                <p>Baixar todos os dados dos pacientes em formato CSV</p>
+                            </div>
+                            <button class="btn btn-secondary">
+                                Exportar
+                            </button>
+                        </div>
+                        
+                        <div class="action-card">
+                            <div class="action-icon">
+                                <i class="fas fa-upload"></i>
+                            </div>
+                            <div class="action-info">
+                                <h4>Importar Dados</h4>
+                                <p>Importar dados de pacientes de arquivo CSV</p>
+                            </div>
+                            <button class="btn btn-secondary">
+                                Importar
+                            </button>
+                        </div>
+                        
+                        <div class="action-card warning">
+                            <div class="action-icon">
+                                <i class="fas fa-trash"></i>
+                            </div>
+                            <div class="action-info">
+                                <h4>Limpar Dados</h4>
+                                <p>Remover todos os dados do sistema (irreversível)</p>
+                            </div>
+                            <button class="btn btn-danger">
+                                Limpar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Settings -->
+                <div class="settings-section">
+                    <div class="section-header">
+                        <i class="fas fa-robot"></i>
+                        <h3>Configurações de IA</h3>
+                    </div>
+                    
+                    <div class="ai-settings">
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Análise Preditiva</h4>
+                                <p>Usar IA para análise de riscos à saúde</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Sugestões de Tratamento</h4>
+                                <p>Receber sugestões de tratamento baseadas em IA</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Análise de Padrões</h4>
+                                <p>Identificar padrões médicos nos dados</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Funcionalidade básica para a página de configurações
+        document.addEventListener('DOMContentLoaded', function() {
+            // Switches
+            const switches = document.querySelectorAll('.switch input[type="checkbox"]');
+            switches.forEach(switchInput => {
+                switchInput.addEventListener('change', function() {
+                    const settingName = this.closest('.setting-item').querySelector('h4').textContent;
+                    console.log(`${settingName}: ${this.checked ? 'Ativado' : 'Desativado'}`);
+                });
+            });
+            
+            // Botões de ação
+            const actionButtons = document.querySelectorAll('.action-card .btn');
+            actionButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const action = this.closest('.action-card').querySelector('h4').textContent;
+                    alert(`Ação: ${action}`);
+                });
+            });
+            
+            // Formulários
+            const saveButtons = document.querySelectorAll('.form-actions .btn');
+            saveButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const section = this.closest('.settings-section').querySelector('h3').textContent;
+                    alert(`Salvando configurações de: ${section}`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

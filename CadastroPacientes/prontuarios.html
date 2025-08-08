@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prontuários - Sistema de Saúde</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-heartbeat"></i>
+                    <h1>Sistema de Saúde</h1>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-user"></i>
+                        <span>Pacientes</span>
+                    </a>
+                    <a href="prontuarios.html" class="nav-link active">
+                        <i class="fas fa-file-medical"></i>
+                        <span>Prontuários</span>
+                    </a>
+                    <a href="configuracoes.html" class="nav-link">
+                        <i class="fas fa-cog"></i>
+                        <span>Configurações</span>
+                    </a>
+                </nav>
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <span class="user-name">Dr. Silva</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="page-title">
+                    <i class="fas fa-file-medical"></i>
+                    <h2>Prontuários Médicos</h2>
+                </div>
+                <p class="page-description">
+                    Gerencie e visualize os prontuários médicos dos pacientes.
+                </p>
+            </div>
+
+            <!-- Search and Filters -->
+            <div class="search-section">
+                <div class="search-container">
+                    <div class="search-input">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Buscar paciente por nome, CPF ou prontuário...">
+                    </div>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-search"></i>
+                        Buscar
+                    </button>
+                </div>
+                
+                <div class="filters">
+                    <select class="filter-select">
+                        <option value="">Todos os status</option>
+                        <option value="ativo">Ativo</option>
+                        <option value="inativo">Inativo</option>
+                        <option value="alta">Alta</option>
+                    </select>
+                    
+                    <select class="filter-select">
+                        <option value="">Todas as especialidades</option>
+                        <option value="clinico">Clínico Geral</option>
+                        <option value="cardiologia">Cardiologia</option>
+                        <option value="pediatria">Pediatria</option>
+                        <option value="ginecologia">Ginecologia</option>
+                        <option value="ortopedia">Ortopedia</option>
+                    </select>
+                    
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-filter"></i>
+                        Filtros
+                    </button>
+                </div>
+            </div>
+
+            <!-- Patients List -->
+            <div class="patients-grid">
+                <!-- Patient Card 1 -->
+                <div class="patient-card">
+                    <div class="patient-header">
+                        <div class="patient-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="patient-info">
+                            <h3>Maria Silva Santos</h3>
+                            <p class="patient-details">
+                                <span class="age">32 anos</span> • 
+                                <span class="gender">Feminino</span> • 
+                                <span class="prontuario">PRT-2024-001</span>
+                            </p>
+                        </div>
+                        <div class="patient-status active">
+                            <span>Ativo</span>
+                        </div>
+                    </div>
+                    
+                    <div class="patient-body">
+                        <div class="patient-data">
+                            <div class="data-item">
+                                <i class="fas fa-calendar"></i>
+                                <span>Última consulta: 15/01/2024</span>
+                            </div>
+                            <div class="data-item">
+                                <i class="fas fa-heartbeat"></i>
+                                <span>IMC: 24.5 (Normal)</span>
+                            </div>
+                            <div class="data-item">
+                                <i class="fas fa-tint"></i>
+                                <span>Tipo Sanguíneo: A+</span>
+                            </div>
+                        </div>
+                        
+                        <div class="patient-actions">
+                            <button class="btn btn-primary btn-sm">
+                                <i class="fas fa-eye"></i>
+                                Ver Prontuário
+                            </button>
+                            <button class="btn btn-secondary btn-sm">
+                                <i class="fas fa-edit"></i>
+                                Editar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Patient Card 2 -->
+                <div class="patient-card">
+                    <div class="patient-header">
+                        <div class="patient-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="patient-info">
+                            <h3>João Carlos Oliveira</h3>
+                            <p class="patient-details">
+                                <span class="age">45 anos</span> • 
+                                <span class="gender">Masculino</span> • 
+                                <span class="prontuario">PRT-2024-002</span>
+                            </p>
+                        </div>
+                        <div class="patient-status warning">
+                            <span>Atenção</span>
+                        </div>
+                    </div>
+                    
+                    <div class="patient-body">
+                        <div class="patient-data">
+                            <div class="data-item">
+                                <i class="fas fa-calendar"></i>
+                                <span>Última consulta: 10/01/2024</span>
+                            </div>
+                            <div class="data-item">
+                                <i class="fas fa-heartbeat"></i>
+                                <span>IMC: 28.3 (Sobrepeso)</span>
+                            </div>
+                            <div class="data-item">
+                                <i class="fas fa-tint"></i>
+                                <span>Tipo Sanguíneo: O+</span>
+                            </div>
+                        </div>
+                        
+                        <div class="patient-actions">
+                            <button class="btn btn-primary btn-sm">
+                                <i class="fas fa-eye"></i>
+                                Ver Prontuário
+                            </button>
+                            <button class="btn btn-secondary btn-sm">
+                                <i class="fas fa-edit"></i>
+                                Editar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Patient Card 3 -->
+                <div class="patient-card">
+                    <div class="patient-header">
+                        <div class="patient-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="patient-info">
+                            <h3>Ana Paula Costa</h3>
+                            <p class="patient-details">
+                                <span class="age">28 anos</span> • 
+                                <span class="gender">Feminino</span> • 
+                                <span class="prontuario">PRT-2024-003</span>
+                            </p>
+                        </div>
+                        <div class="patient-status inactive">
+                            <span>Inativo</span>
+                        </div>
+                    </div>
+                    
+                    <div class="patient-body">
+                        <div class="patient-data">
+                            <div class="data-item">
+                                <i class="fas fa-calendar"></i>
+                                <span>Última consulta: 05/12/2023</span>
+                            </div>
+                            <div class="data-item">
+                                <i class="fas fa-heartbeat"></i>
+                                <span>IMC: 22.1 (Normal)</span>
+                            </div>
+                            <div class="data-item">
+                                <i class="fas fa-tint"></i>
+                                <span>Tipo Sanguíneo: B+</span>
+                            </div>
+                        </div>
+                        
+                        <div class="patient-actions">
+                            <button class="btn btn-primary btn-sm">
+                                <i class="fas fa-eye"></i>
+                                Ver Prontuário
+                            </button>
+                            <button class="btn btn-secondary btn-sm">
+                                <i class="fas fa-edit"></i>
+                                Editar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Patient Card 4 -->
+                <div class="patient-card">
+                    <div class="patient-header">
+                        <div class="patient-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="patient-info">
+                            <h3>Pedro Henrique Lima</h3>
+                            <p class="patient-details">
+                                <span class="age">67 anos</span> • 
+                                <span class="gender">Masculino</span> • 
+                                <span class="prontuario">PRT-2024-004</span>
+                            </p>
+                        </div>
+                        <div class="patient-status active">
+                            <span>Ativo</span>
+                        </div>
+                    </div>
+                    
+                    <div class="patient-body">
+                        <div class="patient-data">
+                            <div class="data-item">
+                                <i class="fas fa-calendar"></i>
+                                <span>Última consulta: 20/01/2024</span>
+                            </div>
+                            <div class="data-item">
+                                <i class="fas fa-heartbeat"></i>
+                                <span>IMC: 26.8 (Sobrepeso)</span>
+                            </div>
+                            <div class="data-item">
+                                <i class="fas fa-tint"></i>
+                                <span>Tipo Sanguíneo: A-</span>
+                            </div>
+                        </div>
+                        
+                        <div class="patient-actions">
+                            <button class="btn btn-primary btn-sm">
+                                <i class="fas fa-eye"></i>
+                                Ver Prontuário
+                            </button>
+                            <button class="btn btn-secondary btn-sm">
+                                <i class="fas fa-edit"></i>
+                                Editar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <button class="btn btn-secondary" disabled>
+                    <i class="fas fa-chevron-left"></i>
+                    Anterior
+                </button>
+                
+                <div class="page-numbers">
+                    <span class="page-number active">1</span>
+                    <span class="page-number">2</span>
+                    <span class="page-number">3</span>
+                    <span class="page-number">...</span>
+                    <span class="page-number">10</span>
+                </div>
+                
+                <button class="btn btn-secondary">
+                    Próximo
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Funcionalidade básica para a página de prontuários
+        document.addEventListener('DOMContentLoaded', function() {
+            // Busca
+            const searchInput = document.querySelector('.search-input input');
+            const searchBtn = document.querySelector('.search-container .btn');
+            
+            searchBtn.addEventListener('click', function() {
+                const query = searchInput.value.trim();
+                if (query) {
+                    alert(`Buscando por: ${query}`);
+                }
+            });
+            
+            // Filtros
+            const filterSelects = document.querySelectorAll('.filter-select');
+            filterSelects.forEach(select => {
+                select.addEventListener('change', function() {
+                    console.log('Filtro alterado:', this.value);
+                });
+            });
+            
+            // Botões de ação dos pacientes
+            const viewButtons = document.querySelectorAll('.btn-primary.btn-sm');
+            viewButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const patientName = this.closest('.patient-card').querySelector('h3').textContent;
+                    alert(`Abrindo prontuário de: ${patientName}`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
